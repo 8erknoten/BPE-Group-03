@@ -1,0 +1,43 @@
+name: Build LaTeX Documents
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.document }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        document:
+          - bpm-manual
+          - process-manual
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Compile LaTeX document
+        uses: xu-cheng/latex-action@v4
+        with:
+          working_directory: ${{ matrix.document }}
+          root_file: main.tex
+
+      - name: Rename PDF
+        run: |
+          mv "${{ matrix.document }}/main.pdf" "${{ matrix.document }}/${{ matrix.document }}.pdf"
+
+      - name: Upload PDF
+        uses: actions/upload-artifact@v6
+        with:
+          name: ${{ matrix.document }}
+          path: ${{ matrix.document }}/${{ matrix.document }}.pdf
+          retention-days: 14
+          if-no-files-found: error
