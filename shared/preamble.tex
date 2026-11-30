@@ -4,7 +4,7 @@
 \usepackage{lmodern}
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage[margin=2.5cm,bottom=2cm]{geometry}
-\usepackage{graphicx,xcolor,tabularx,array,caption,float,fancyhdr,lastpage,titlesec,hyperref}
+\usepackage{graphicx,xcolor,longtable,tabularx,array,caption,float,fancyhdr,lastpage,titlesec,hyperref}
 \hypersetup{hidelinks}
 \definecolor{descriptionblue}{HTML}{4472C4}
 \definecolor{tablegray}{HTML}{E7E6E6}
@@ -32,7 +32,7 @@
 \newcommand{\placeholder}[1]{\ifshowinstructions\fbox{\parbox[c][35mm][c]{.9\linewidth}{\centering\color{descriptionblue}#1}}\fi}
 \newcommand{\unnumberedsection}[1]{\clearpage\section*{#1}\addcontentsline{toc}{section}{#1}}
 \newcommand{\cover}[2]{\begin{titlepage}\centering
-\vspace*{15mm}\placeholder{Company logo}\par\vspace{20mm}
+\vspace*{15mm}\includegraphics[width=.95\linewidth,height=35mm,keepaspectratio]{../shared/wlb-logo.png}\par\vspace{20mm}
 {\color{covercolor}\Huge\bfseries #1\par}\vspace{8mm}{\color{covercolor}\LARGE #2\par}\vfill
 \begin{tabularx}{\linewidth}{|p{.37\linewidth}|Y|}\hline
 Version & \DocumentVersion\\\hline
