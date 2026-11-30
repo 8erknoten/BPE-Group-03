@@ -1,0 +1,43 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=2.5cm,bottom=2cm]{geometry}
+\usepackage{graphicx,xcolor,tabularx,array,caption,float,fancyhdr,lastpage,titlesec,hyperref}
+\hypersetup{hidelinks}
+\definecolor{descriptionblue}{HTML}{4472C4}
+\definecolor{tablegray}{HTML}{E7E6E6}
+\usepackage{colortbl}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.4}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\titleformat{\section}{\bfseries\fontsize{18}{22}\selectfont}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\bfseries\fontsize{16}{20}\selectfont}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}{\bfseries\fontsize{14}{17}\selectfont}{\thesubsubsection.}{0.6em}{}
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+\renewcommand{\contentsname}{Table of Content}
+\renewcommand{\listfigurename}{List of Figures}
+\renewcommand{\listtablename}{List of Tables}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{V1.6}
+\fancyfoot[R]{\thepage/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+\newif\ifshowinstructions
+\showinstructionstrue % Set false for final submission.
+\newcommand{\instruction}[1]{\ifshowinstructions\par{\color{descriptionblue}\itshape #1}\par\fi}
+\newcommand{\placeholder}[1]{\ifshowinstructions\fbox{\parbox[c][35mm][c]{.9\linewidth}{\centering\color{descriptionblue}#1}}\fi}
+\newcommand{\unnumberedsection}[1]{\clearpage\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\cover}[2]{\begin{titlepage}\centering
+\vspace*{15mm}\placeholder{Company logo}\par\vspace{20mm}
+{\color{covercolor}\Huge\bfseries #1\par}\vspace{8mm}{\color{covercolor}\LARGE #2\par}\vfill
+\begin{tabularx}{\linewidth}{|p{.37\linewidth}|Y|}\hline
+Version & \DocumentVersion\\\hline
+Date & \DocumentDate\\\hline
+Group & \GroupNumber\\\hline
+Responsible for this document is & \DocumentResponsible\\\hline
+Authors & \Authors\\\hline
+\end{tabularx}\end{titlepage}}

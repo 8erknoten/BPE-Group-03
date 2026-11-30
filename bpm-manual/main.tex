@@ -1,11 +1,26 @@
-\documentclass[a4paper,12pt]{article}
-
+\documentclass[a4paper,11pt]{article}
+\input{../shared/preamble}
+\input{../shared/metadata}
+\input{metadata}
 \begin{document}
-
-\section{BPM Manual}
-
-Business Process Engineering -- Group 03
-
-Test compilation.
-
+\definecolor{covercolor}{HTML}{8BB31D}
+\cover{Business Process Management Manual}{Company \CompanyName}
+\instruction{Remark: blue text describes intended content and must be removed from the final version.}
+\tableofcontents
+\clearpage\input{version-history}
+\input{chapters/01-introduction-of-company-company-name}
+\input{chapters/02-process-management}
+\input{chapters/03-process-identification}
+\input{chapters/04-process-discovery-as-is-process}
+\input{chapters/05-process-analysis}
+\input{chapters/06-process-redesign-to-be-process}
+\input{chapters/07-process-implementation}
+\input{chapters/08-process-monitoring-and-controlling}
+\input{chapters/09-bpm-maturity}
+\color{black}\upshape\unnumberedsection{Annex A: Definitions and Abbreviations}
+\instruction{Insert definitions and abbreviations.}
+\unnumberedsection{Literature}
+Dumas, M., La Rosa, M., Mendling, J. \& Reijers, H. A., 2018. \textit{Fundamentals of Business Process Management}. Berlin: Springer.
+\clearpage\addcontentsline{toc}{section}{List of Figures}\listoffigures
+\clearpage\addcontentsline{toc}{section}{List of Tables}\listoftables
 \end{document}
