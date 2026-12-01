@@ -32,12 +32,12 @@ jobs:
 
       - name: Rename PDF
         run: |
-          mv "${{ matrix.document }}/main.pdf" "${{ matrix.document }}/${{ matrix.document }}.pdf"
+          mv "${{ matrix.document }}/main.pdf" "${{ matrix.document }}/BPE-Group-03-${{ matrix.document }}.pdf"
 
       - name: Upload PDF
         uses: actions/upload-artifact@v6
         with:
-          name: ${{ matrix.document }}
-          path: ${{ matrix.document }}/${{ matrix.document }}.pdf
+          name: BPE-Group-03-${{ matrix.document }}
+          path: ${{ matrix.document }}/BPE-Group-03-${{ matrix.document }}.pdf
           retention-days: 14
           if-no-files-found: error

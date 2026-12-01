@@ -2,47 +2,59 @@
 
 Group project for the Business Process Engineering (BPE) course at FH Technikum Wien.
 
+**Company:** Wiener Lokalbahnen GmbH (WLB)
+
+**Selected process:** Online Timetable Publication and Maintenance
+
 ## Project Overview
 
-This repository contains two documents maintained collaboratively using LaTeX and GitHub:
+This repository contains two collaboratively maintained LaTeX documents:
 
 - Business Process Management (BPM) Manual
 - Process Manual
 
-Both documents are developed independently within the same repository.
-
-## Technology Stack
-
-- LaTeX – Document preparation and typesetting
-- TeX Live – LaTeX distribution and compilation
-- Visual Studio Code – Development environment
-- LaTeX Workshop – LaTeX integration and PDF preview
-- Git and GitHub – Version control and collaboration
-- GitHub Actions – Automated document compilation (planned)
+Both manuals share a common layout and project metadata but can be compiled independently.
 
 ## Getting Started
 
 ### 1. Prerequisites
 
-Install the following software before working on the project:
+Install the following software:
 
 | Software | Download |
 |---|---|
 | Visual Studio Code | https://code.visualstudio.com/ |
 | Git | https://git-scm.com/downloads |
-| TeX Live | https://www.tug.org/texlive/ |
-| LaTeX Workshop | VS Code Extension Marketplace |
+| TeX Live | https://www.tug.org/texlive/windows.html |
 
-### 2. Install TeX Live (Windows)
+A GitHub account and access to this repository are also required.
 
-1. Download the Windows installer from https://www.tug.org/texlive/windows.html.
-2. Run the installer.
-3. Open the advanced installation settings.
-4. Use the following configuration:
+### 2. Install TeX Live
+
+Download and launch the TeX Live installer. Open the **Advanced** installation settings.
+
+Choose one of the following installation options:
+
+| | Small installation | Full installation |
+|---|---|---|
+| Installation scheme | Small scheme | Full scheme (everything) |
+| Recommended for | This group project | Long-term LaTeX use |
+| Installation effort | Low | High |
+| Disk space | Significantly smaller | Up to approximately 10 GB |
+| Additional packages | Installed separately | Already included |
+
+**Option A – Small installation (recommended for this project)**
+
+The small installation with the additional packages listed below is expected to be sufficient for both manuals.
+
+**Option B – Full installation**
+
+If you plan to use LaTeX for future university projects, your bachelor's thesis or other academic work, consider installing the full distribution. This avoids most package-related issues in future projects but requires significantly more installation time and disk space.
+
+For both options, use the following settings:
 
 | Setting | Value |
 |---|---|
-| Installation scheme | Full scheme (everything) |
 | Default paper size | A4 |
 | Adjust searchpath | Enabled |
 | Create all format files | Enabled |
@@ -50,116 +62,191 @@ Install the following software before working on the project:
 | Install font/macro source tree | Disabled (optional) |
 | Install TeXworks front end | Disabled |
 
-5. Start the installation.
-6. Restart Visual Studio Code once the installation is complete.
+If you selected the small installation, open a new PowerShell terminal after installation and run:
 
-Note: The full TeX Live installation requires several gigabytes of disk space and may take a considerable amount of time.
+```powershell
+tlmgr install latexmk latex latex-bin babel babel-english lm geometry graphics xcolor tools caption float fancyhdr lastpage titlesec hyperref colortbl
+```
 
-For macOS, the recommended TeX Live distribution is MacTeX (https://www.tug.org/mactex/). Linux users can install TeX Live using their distribution's package manager or the official TeX Live installer.
+The package manager automatically installs required dependencies. Additional packages can be installed later if needed.
 
-### 3. Install LaTeX Workshop
+Restart VS Code after completing the installation.
 
-Open Visual Studio Code and install the extension **LaTeX Workshop** by James Yu.
+For macOS, MacTeX or BasicTeX can be used. Linux users can install TeX Live through their package manager or the official installer.
 
-Alternatively, run the following command in the terminal:
+### 3. Clone the Repository
 
-`code --install-extension James-Yu.latex-workshop`
+Accept the GitHub repository invitation and run:
 
-### 4. Verify the Installation
+```bash
+git clone https://github.com/Berknoten/BPE-Group-03.git
+cd BPE-Group-03
+code .
+```
 
-Run the following commands in the terminal:
+Alternatively, use the **Git: Clone** command in VS Code.
 
-`git --version`
+### 4. Install VS Code Extensions
 
-`pdflatex --version`
+VS Code should automatically recommend the extensions configured in this repository.
 
-`latexmk --version`
+| Extension | Purpose |
+|---|---|
+| LaTeX Workshop | LaTeX compilation and PDF preview (required) |
+| Code Spell Checker | English spell checking (recommended) |
+| GitHub Actions | Build status and workflow logs (optional) |
+
+### 5. Verify the Installation
+
+Open the VS Code terminal and run:
+
+```bash
+git --version
+pdflatex --version
+latexmk --version
+```
 
 All three commands should return version information.
 
-### 5. Clone the Repository
-
-1. Accept the GitHub repository invitation.
-2. Open the repository on GitHub.
-3. Select Code → Local → HTTPS and copy the repository URL.
-4. Open a terminal in your preferred project directory.
-5. Run `git clone <repository-url>`.
-6. Run `cd BPE-Group-03`.
-7. Run `code .` to open the project in Visual Studio Code.
-
-Shared workspace settings and extension recommendations are included in the repository. No additional manual VS Code configuration should be necessary.
-
 ## Repository Structure
 
-| Directory | Purpose |
+```text
+BPE-Group-03/
+├── .github/workflows/
+├── .vscode/
+├── shared/
+│   ├── preamble.tex
+│   ├── metadata.tex
+│   └── wlb-logo.png
+├── bpm-manual/
+│   ├── main.tex
+│   ├── metadata.tex
+│   ├── version-history.tex
+│   ├── chapters/
+│   └── images/
+├── process-manual/
+│   ├── main.tex
+│   ├── metadata.tex
+│   ├── version-history.tex
+│   ├── chapters/
+│   └── images/
+├── .gitignore
+├── LATEX_GUIDE.md
+└── README.md
+```
+
+## Working with LaTeX
+
+Open the repository root in VS Code.
+
+Each manual has its own `main.tex` file. Individual chapters are stored in the corresponding `chapters/` directory.
+
+### Build and Preview
+
+| Shortcut (Windows) | Action |
 |---|---|
-| `bpm-manual/` | BPM Manual |
-| `bpm-manual/chapters/` | Individual chapters |
-| `bpm-manual/images/` | Images and diagrams |
-| `process-manual/` | Process Manual |
-| `process-manual/chapters/` | Individual chapters |
-| `process-manual/images/` | Images and diagrams |
-| `templates/` | Original course templates |
-| `.vscode/` | Shared workspace configuration |
-| `.github/workflows/` | Automated build configuration |
+| Ctrl + Alt + B | Build LaTeX project |
+| Ctrl + Alt + V | Open PDF preview |
+| Ctrl + S | Save and automatically rebuild |
 
-Each manual has its own `main.tex` file, which serves as the entry point for compilation.
+The PDF preview can be displayed next to the editor and updates automatically after successful compilation.
 
-## Building the Documents
+Generated files are stored in the respective `build/` directories and excluded from version control.
 
-1. Open the `main.tex` file of the respective manual.
-2. Save the document to trigger automatic compilation, or use `Ctrl + Alt + B` to build it manually on Windows.
-3. Open the PDF preview using `Ctrl + Alt + V`.
+### Shared Formatting
 
-Compiled PDFs and temporary build files are stored in the respective `build/` directories and excluded from version control.
+The `shared/` directory contains the common layout, company information and author details.
+
+Avoid modifying the shared preamble without coordinating with the other group members.
+
+For examples of LaTeX syntax, tables, figures and references, see the [LaTeX Guide](LATEX_GUIDE.md).
 
 ## Collaboration Workflow
 
 Before starting work:
 
-`git pull`
+```bash
+git pull
+```
 
-After making changes:
+Edit the relevant chapter files and verify your changes using the PDF preview.
 
-1. Save your changes.
-2. Compile the document and check the PDF.
-3. Stage the relevant files.
-4. Create a commit with a meaningful commit message.
-5. Pull any new changes and resolve conflicts if necessary.
-6. Push your changes to GitHub.
+When finished:
 
-These operations can also be performed using the Source Control panel in Visual Studio Code.
+```bash
+git add <changed-files>
+git commit -m "Describe your changes"
+git pull --rebase
+git push
+```
+
+These operations can also be performed using the Source Control panel in VS Code.
 
 ### Project Conventions
 
-- Always pull the latest changes before starting work.
-- Commit and push regularly.
-- Coordinate chapter assignments to avoid merge conflicts.
+- Always pull before starting work.
+- Coordinate chapter assignments.
 - Avoid editing the same section simultaneously.
-- Keep individual chapters in separate LaTeX files.
-- Use English for document content, file names and commit messages.
-- Use relative paths for images and other resources.
-- Do not commit generated PDFs or temporary compilation files.
-- Coordinate changes to shared formatting and document layouts with the group.
+- Commit and push regularly.
+- Use meaningful English commit messages.
+- Keep generated PDFs and temporary files out of Git.
+- Coordinate changes to shared formatting with the group.
 
 ## Automated Builds
 
-Automated PDF compilation using GitHub Actions will be configured for both manuals.
+GitHub Actions automatically compiles both manuals on every push and pull request. Builds can also be triggered manually.
+
+[![Build LaTeX Documents](https://github.com/Berknoten/BPE-Group-03/actions/workflows/build.yml/badge.svg)](https://github.com/Berknoten/BPE-Group-03/actions/workflows/build.yml)
+
+### Download the Latest PDFs
+
+1. Open the [Build LaTeX Documents workflow](https://github.com/Berknoten/BPE-Group-03/actions/workflows/build.yml).
+2. Select the latest successful workflow run on the main branch.
+3. Scroll to the Artifacts section.
+4. Download the BPM Manual or Process Manual.
+
+PDF artifacts are retained for 14 days.
+
+Local TeX Live installation is not required to download these PDFs.
+
+## Draft and Submission Mode
+
+Course instructions are preserved in the LaTeX source files and can be displayed or hidden centrally.
+
+In `shared/preamble.tex`:
+
+```latex
+\showinstructionstrue
+```
+
+Displays the blue course instructions during editing.
+
+```latex
+\showinstructionsfalse
+```
+
+Hides the course instructions for submission.
+
+Before submitting, compile both manuals and verify that no incomplete tables, placeholders or draft content remain.
 
 ## Troubleshooting
 
 **LaTeX commands are not recognized**
 
-Restart Visual Studio Code after installing TeX Live. If the problem persists, check whether TeX Live has been added to the system PATH.
-
-**The document does not compile**
-
-Open the LaTeX Workshop output panel and check the compilation log for errors.
-
-**Merge conflicts**
-
-Use the VS Code Merge Editor to review conflicting changes. Coordinate with the affected group member if necessary.
+Restart VS Code and check whether TeX Live has been added to the system PATH.
 
 **Missing LaTeX packages**
 
-Make sure the required packages are installed. The full TeX Live distribution is recommended to minimize package-related issues.
+Install the missing package using:
+
+```bash
+tlmgr install <package-name>
+```
+
+**Compilation fails**
+
+Check the LaTeX Workshop output panel or the GitHub Actions build logs.
+
+**Merge conflicts**
+
+Coordinate with the affected group member and use the VS Code Merge Editor to resolve conflicting changes. Do not overwrite another group member's work.
