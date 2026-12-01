@@ -79,7 +79,7 @@ For macOS, MacTeX or BasicTeX can be used. Linux users can install TeX Live thro
 Accept the GitHub repository invitation and run:
 
 ```bash
-git clone https://github.com/Berknoten/BPE-Group-03.git
+git clone https://github.com/8erknoten/BPE-Group-03.git
 cd BPE-Group-03
 code .
 ```
@@ -196,11 +196,11 @@ These operations can also be performed using the Source Control panel in VS Code
 
 GitHub Actions automatically compiles both manuals on every push and pull request. Builds can also be triggered manually.
 
-[![Build LaTeX Documents](https://github.com/Berknoten/BPE-Group-03/actions/workflows/build.yml/badge.svg)](https://github.com/Berknoten/BPE-Group-03/actions/workflows/build.yml)
+[![Build LaTeX Documents](https://github.com/8erknoten/BPE-Group-03/actions/workflows/build.yml/badge.svg)](https://github.com/8erknoten/BPE-Group-03/actions/workflows/build.yml)
 
 ### Download the Latest PDFs
 
-1. Open the [Build LaTeX Documents workflow](https://github.com/Berknoten/BPE-Group-03/actions/workflows/build.yml).
+1. Open the [Build LaTeX Documents workflow](https://github.com/8erknoten/BPE-Group-03/actions/workflows/build.yml).
 2. Select the latest successful workflow run on the main branch.
 3. Scroll to the Artifacts section.
 4. Download the BPM Manual or Process Manual.
