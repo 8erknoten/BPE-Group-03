@@ -10,9 +10,11 @@ The outcome of process identification is a new or updated process architecture, 
 
 This process architecture serves as a framework for defining the priorities and the scope of process modeling and redesign projects. (Dumas, et al., 2018, p. 22)
 
+
 \subsection{Process Overview}
 
 The process overview is used to collect the most important facts about a specific process, especially the position of the process in the process landscape (including interfaces) and how the process is related to the business objectives.
+
 
 \subsubsection{Process \ProcessName{}}
 
@@ -28,13 +30,36 @@ The process overview is used to collect the most important facts about a specifi
 
 \instruction{Provide a ‘breakdown structure’ from Academic Signavio here.}
 
+The process landscape of Wiener Lokalbahnen is divided into 
+management, core and support processes. The selected process 
+is part of Sales and Distribution, which is one of the core 
+processes of the company.
+
+Figure~\ref{fig:process-landscape-level0} shows the process 
+landscape of the company on level 0. 
+Figure~\ref{fig:process-landscape-level1} shows the decomposition 
+of Sales and Distribution on level 1, including the selected 
+process, its preceding and following processes, and alternative 
+ticket sales channels.
+
+The models are based on assumptions.
+
 \begin{figure}[H]
-\centering
-\placeholder{Insert diagram here}
-\caption{Decomposition of \ProcessName{}}
+    \centering
+    \includegraphics[width=\linewidth]{images/level0.pdf}
+    \caption{Process landscape of Wiener Lokalbahnen -- Level 0}
+    \label{fig:process-landscape-level0}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{images/level1.pdf}
+    \caption{Decomposition of Sales and Distribution -- Level 1}
+    \label{fig:process-landscape-level1}
 \end{figure}
 
 \instruction{If necessary, fill in further ‘Figures’.}
+
 
 \subsubsection{Process Description}
 
@@ -44,18 +69,48 @@ The process overview is used to collect the most important facts about a specifi
 
 \instruction{\textless{}Process Description (textual)\textgreater{}}
 
+The online ticket purchasing process enables customers to 
+purchase tickets digitally for Wiener Lokalbahnen's public 
+transport services. It begins when a customer initiates a 
+ticket purchase and includes selecting a connection and ticket 
+type, entering the required customer details, and completing 
+the payment. The process ends with the delivery of the digital 
+ticket and purchase confirmation. Its objective is to provide 
+a convenient, efficient, and secure ticket purchasing experience.
+
 \begin{table}[H]
-\centering\small
-\caption{Content and interfaces of process \ProcessName{}}
-\begin{tabularx}{\linewidth}{|Y|Y|}
-\hline
-\rowcolor{tablegray} \textbf{Description} & \textbf{} \\ \hline
-Process Trigger & \rule{0pt}{2.5ex} \\ \hline
-First Process Step & \rule{0pt}{2.5ex} \\ \hline
-Last Process Step & \rule{0pt}{2.5ex} \\ \hline
-Preceding Process & \rule{0pt}{2.5ex} \\ \hline
-Following Process & \rule{0pt}{2.5ex} \\ \hline
-\end{tabularx}
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.3}
+    \setlength{\tabcolsep}{6pt}
+    \caption{Content and interfaces of process \ProcessName{}}
+    \label{tab:process-description}
+
+    \begin{tabularx}{\linewidth}{
+        |>{\raggedright\arraybackslash}p{4cm}
+        |>{\raggedright\arraybackslash}X|}
+        \hline
+        \rowcolor{tablegray}
+        \textbf{Element} &
+        \textbf{Description} \\ \hline
+
+        Process Trigger &
+        Customer initiates an online ticket purchase. \\ \hline
+
+        First Process Step &
+        Select connection and ticket type. \\ \hline
+
+        Last Process Step &
+        Deliver digital ticket and purchase confirmation
+        to the customer. \\ \hline
+
+        Preceding Process &
+        Provide Ticket Information \\ \hline
+
+        Following Process &
+        Record Sales Transactions \\ \hline
+
+    \end{tabularx}
 \end{table}
 
 
@@ -65,17 +120,55 @@ Following Process & \rule{0pt}{2.5ex} \\ \hline
 
 \instruction{Overview of quantitative metrics of the process.}
 
-Quantitative metrics are necessary to control the process.
+The estimated process frequency is based on the 15.3 million 
+passenger journeys recorded by the Badner Bahn in 2025 
+\cite{wlb2026passengers}. 
+
+As no actual figures on online ticket sales are available 
+to the project team, the following assumptions were made:
+
+\begin{itemize}
+    \item 20\% of passenger journeys require a new ticket purchase.
+    \item 25\% of these purchases are made through WLB's 
+          online sales channels.
+    \item Each purchase covers an average of 1.5 journeys.
+\end{itemize}
+
+Based on these assumptions, the estimated number of annual 
+process executions is calculated as follows:
+
+\[
+    \frac{15{,}300{,}000 \times 0.20 \times 0.25}{1.5}
+    = 510{,}000
+\]
+
+The average cycle time is estimated at four minutes, including 
+ticket selection, customer authentication, payment processing, 
+and digital ticket provision.
 
 \begin{table}[H]
-\centering\small
-\caption{Quantitative metrics of process \ProcessName{}}
-\begin{tabularx}{\linewidth}{|Y|Y|}
-\hline
-\rowcolor{tablegray} \textbf{Runs per time unit} & \textbf{} \\ \hline
-Average cycle time of the process & \rule{0pt}{2.5ex} \\ \hline
-... & \rule{0pt}{2.5ex} \\ \hline
-\end{tabularx}
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.3}
+    \setlength{\tabcolsep}{6pt}
+    \caption{Quantitative metrics of process \ProcessName{}}
+    \label{tab:quantity-structure}
+
+    \begin{tabularx}{\linewidth}{
+        |>{\raggedright\arraybackslash}X
+        |>{\raggedright\arraybackslash}X|}
+        \hline
+        \rowcolor{tablegray}
+        \textbf{Quantitative metric} &
+        \textbf{Estimated value} \\ \hline
+
+        Runs per time unit &
+        Approx. 500,000 per year \\ \hline
+
+        Average cycle time of the process &
+        Approx. 4 minutes \\ \hline
+
+    \end{tabularx}
 \end{table}
 
 
@@ -92,17 +185,57 @@ Average cycle time of the process & \rule{0pt}{2.5ex} \\ \hline
 Based on the business objectives of the company the goals of the process are defined.
 
 \begin{table}[H]
-\centering\small
-\caption{Goals of process \ProcessName{}}
-\begin{tabularx}{\linewidth}{|Y|Y|Y|}
-\hline
-\rowcolor{tablegray} \textbf{Kind of Goal} & \textbf{Goal} & \textbf{Reference(input, output, process)} \\ \hline
-\rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-\rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-\rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-\rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-\rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-\end{tabularx}
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \setlength{\tabcolsep}{5pt}
+    \caption{Goals of process \ProcessName{}}
+    \label{tab:process-goals}
+
+    \begin{tabularx}{\linewidth}{
+        |>{\centering\arraybackslash}p{0.55cm}
+        |>{\raggedright\arraybackslash}p{2.6cm}
+        |>{\raggedright\arraybackslash}X
+        |>{\raggedright\arraybackslash}p{2cm}|}
+        \hline
+        \rowcolor{tablegray}
+        \textbf{\#} &
+        \textbf{Kind of Goal} &
+        \textbf{Goal} &
+        \textbf{Reference} \\ \hline
+
+        1 & Flexibility &
+        At least 95\% of customers can pay with their preferred
+        payment method after PayPal, Apple Pay and Google Pay
+        are added by 2027. &
+        Process \\ \hline
+
+        2 & Quality &
+        At least 99\% of digital tickets are issued correctly
+        (valid QR code, correct fare and zone), sent together
+        with the purchase and payment confirmation, and accepted
+        at inspection. &
+        Output \\ \hline
+
+        3 & Quality &
+        100\% of online sales follow the tariff and pricing rules,
+        the terms and conditions, GDPR and the payment and
+        security standards. &
+        Process \\ \hline
+
+        4 & Dependability &
+        The online ticket purchasing system, payment service
+        provider, IT infrastructure and databases are available
+        at least 99.5\% of the time. &
+        Process \\ \hline
+
+        5 & Speed &
+        Reduce the average cycle time of a ticket purchase to
+        under 3 minutes, from selecting the connection to
+        receiving the digital ticket. &
+        Process \\ \hline
+
+    \end{tabularx}
 \end{table}
 
 
@@ -112,13 +245,22 @@ Based on the business objectives of the company the goals of the process are def
 
 \instruction{Insert short description and IGOE diagram (Inputs, Guides, Outputs, Enablers).}
 
+The IGOE diagram provides an overview of the inputs, 
+guides, outputs, and enablers of the selected process.
+It shows which information is needed for an online 
+ticket purchase, which rules must be followed, 
+which results are produced, and which resources 
+are required to execute the process.
+
 \instruction{IGOE diagram (see .pptx template) must be provided here (best way: copy from .pptx and paste as a graphic).}
 
 \begin{figure}[H]
-\centering
-\placeholder{Insert diagram here}
-\caption{IGOE diagram of \ProcessName{}}
+    \centering
+    \includegraphics[width=\linewidth]{images/igoe.pdf}
+    \caption{IGOE diagram of \ProcessName{}}
+    \label{fig:igoe}
 \end{figure}
+
 
 \subsection{PCDM (Picture Card Design Method)}
 
@@ -130,8 +272,19 @@ Based on the business objectives of the company the goals of the process are def
 
 \instruction{PCDM diagram must be provided here (best way: copy from .pptx and paste as a graphic).}
 
+\subsection{PCDM (Picture Card Design Method)}
+
+The Picture Card Design Method provides a first overview
+of the selected process. The process is divided into six
+main activities. For each activity, the relevant inputs,
+outputs, responsibilities, and tools are identified.
+
+The diagram focuses on a successful ticket purchase
+without exceptions or alternative process flows.
+
 \begin{figure}[H]
-\centering
-\placeholder{Insert diagram here}
-\caption{PCDM diagram of \ProcessName{}}
+    \centering
+    \includegraphics[width=\linewidth]{images/pcdm.pdf}
+    \caption{PCDM diagram of \ProcessName{}}
+    \label{fig:pcdm}
 \end{figure}
