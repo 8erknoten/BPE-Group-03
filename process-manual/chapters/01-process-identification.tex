@@ -16,7 +16,7 @@ This process architecture serves as a framework for defining the priorities and 
 The process overview is used to collect the most important facts about a specific process, especially the position of the process in the process landscape (including interfaces) and how the process is related to the business objectives.
 
 
-\subsubsection{Process \ProcessName{}}
+\subsubsection{\ProcessName{}}
 
 \instruction{[Block 1 – Subtask 5]}
 
@@ -30,26 +30,9 @@ The process overview is used to collect the most important facts about a specifi
 
 \instruction{Provide a ‘breakdown structure’ from Academic Signavio here.}
 
-The process landscape of Wiener Lokalbahnen is divided into 
-management, core and support processes. The selected process 
-is part of Sales and Distribution, which is one of the core 
-processes of the company.
+The company-wide Level 0 process landscape is documented in the Business Process Management Manual, Section 3.3.1 (Process Landscape). The selected process, \ProcessName{}, is a Level 1 process within the core process Sales and Distribution. Figure~\ref{fig:process-landscape-level1} shows its upstream process Provide Ticket Information, its downstream process Record Sales Transactions, and the alternative ticket sales channels. No further decomposition is required because the selected process is itself visible at Level 1.
 
-Figure~\ref{fig:process-landscape-level0} shows the process 
-landscape of the company on level 0. 
-Figure~\ref{fig:process-landscape-level1} shows the decomposition 
-of Sales and Distribution on level 1, including the selected 
-process, its preceding and following processes, and alternative 
-ticket sales channels.
-
-The models are based on assumptions.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth]{images/level0.pdf}
-    \caption{Process landscape of Wiener Lokalbahnen -- Level 0}
-    \label{fig:process-landscape-level0}
-\end{figure}
+The process architecture is based on project assumptions.
 
 \begin{figure}[H]
     \centering
@@ -69,21 +52,14 @@ The models are based on assumptions.
 
 \instruction{\textless{}Process Description (textual)\textgreater{}}
 
-The online ticket purchasing process enables customers to 
-purchase tickets digitally for Wiener Lokalbahnen's public 
-transport services. It begins when a customer initiates a 
-ticket purchase and includes selecting a connection and ticket 
-type, entering the required customer details, and completing 
-the payment. The process ends with the delivery of the digital 
-ticket and purchase confirmation. Its objective is to provide 
-a convenient, efficient, and secure ticket purchasing experience.
+\ProcessName{} describes the digital sale of public transport tickets from the perspective of Wiener Lokalbahnen. The process starts when the online ticket shop receives a concrete ticket request containing the selected connection and ticket type. The shop calculates the fare, provides an order summary, receives the customer's order confirmation and required customer and payment details, checks the customer details and handles the payment using the payment service provider. Following successful payment, the ticketing system generates the digital ticket and transaction data and delivers the ticket and purchase and payment confirmations. If payment fails, the customer is notified and the sale ends unsuccessfully. The customer is an external participant, not an internal process performer. The detailed sequence is a project assumption.
 
 \begin{table}[H]
     \centering
     \small
     \renewcommand{\arraystretch}{1.3}
     \setlength{\tabcolsep}{6pt}
-    \caption{Content and interfaces of process \ProcessName{}}
+    \caption{Content and interfaces of \ProcessName{}}
     \label{tab:process-description}
 
     \begin{tabularx}{\linewidth}{
@@ -95,20 +71,19 @@ a convenient, efficient, and secure ticket purchasing experience.
         \textbf{Description} \\ \hline
 
         Process Trigger &
-        Customer initiates an online ticket purchase. \\ \hline
+        Ticket request received by the online ticket shop. \\ \hline
 
         First Process Step &
-        Select connection and ticket type. \\ \hline
+        Calculate ticket price. \\ \hline
 
         Last Process Step &
-        Deliver digital ticket and purchase confirmation
-        to the customer. \\ \hline
+        Deliver digital ticket and confirmations (success); notify customer of payment failure (failure). \\ \hline
 
         Preceding Process &
         Provide Ticket Information \\ \hline
 
         Following Process &
-        Record Sales Transactions \\ \hline
+        Record Sales Transactions (successful sale) \\ \hline
 
     \end{tabularx}
 \end{table}
@@ -134,24 +109,22 @@ to the project team, the following assumptions were made:
     \item Each purchase covers an average of 1.5 journeys.
 \end{itemize}
 
-Based on these assumptions, the estimated number of annual 
-process executions is calculated as follows:
+Based on these assumptions, the estimated number of successful annual 
+online ticket sales is calculated as follows:
 
 \[
     \frac{15{,}300{,}000 \times 0.20 \times 0.25}{1.5}
     = 510{,}000
 \]
 
-The average cycle time is estimated at four minutes, including 
-ticket selection, customer authentication, payment processing, 
-and digital ticket provision.
+The average cycle time for a successful sale is provisionally estimated at four minutes, from receipt of the ticket request to delivery of the ticket and confirmations. The original estimate has not been measured against these revised boundaries. Failed or abandoned attempts are not included in the annual sales estimate; the total number of process instances is unknown.
 
 \begin{table}[H]
     \centering
     \small
     \renewcommand{\arraystretch}{1.3}
     \setlength{\tabcolsep}{6pt}
-    \caption{Quantitative metrics of process \ProcessName{}}
+    \caption{Quantitative metrics of \ProcessName{}}
     \label{tab:quantity-structure}
 
     \begin{tabularx}{\linewidth}{
@@ -162,8 +135,8 @@ and digital ticket provision.
         \textbf{Quantitative metric} &
         \textbf{Estimated value} \\ \hline
 
-        Runs per time unit &
-        Approx. 500,000 per year \\ \hline
+        Successful sales per time unit &
+        Approx. 510,000 per year \\ \hline
 
         Average cycle time of the process &
         Approx. 4 minutes \\ \hline
@@ -189,7 +162,7 @@ Based on the business objectives of the company the goals of the process are def
     \small
     \renewcommand{\arraystretch}{1.35}
     \setlength{\tabcolsep}{5pt}
-    \caption{Goals of process \ProcessName{}}
+    \caption{Goals of \ProcessName{}}
     \label{tab:process-goals}
 
     \begin{tabularx}{\linewidth}{
@@ -231,8 +204,8 @@ Based on the business objectives of the company the goals of the process are def
 
         5 & Speed &
         Reduce the average cycle time of a ticket purchase to
-        under 3 minutes, from selecting the connection to
-        receiving the digital ticket. &
+        under 3 minutes, from receipt of the ticket request to
+        delivery of the digital ticket and confirmations. &
         Process \\ \hline
 
     \end{tabularx}
@@ -272,15 +245,13 @@ are required to execute the process.
 
 \instruction{PCDM diagram must be provided here (best way: copy from .pptx and paste as a graphic).}
 
-\subsection{PCDM (Picture Card Design Method)}
-
 The Picture Card Design Method provides a first overview
 of the selected process. The process is divided into six
 main activities. For each activity, the relevant inputs,
 outputs, responsibilities, and tools are identified.
 
 The diagram focuses on a successful ticket purchase
-without exceptions or alternative process flows.
+without exceptions or alternative process flows. Responsibilities are assigned to internal functional roles (assumed for the project); the customer supplies inputs and receives outputs as an external participant. The payment service provider is an external enabler, not an internal responsible role.
 
 \begin{figure}[H]
     \centering
