@@ -8,95 +8,115 @@ Process discovery (also called as-is process modeling): the current state of eac
 
 \subsection{As-Is Process Model (draft)}
 
-\instruction{[Block 3 – Subtask 1]}
-
+\instruction{[Block 3 -- Subtask 1]}
 \instruction{Update draft version of process description (textual) and BPMN2.0 process model.}
 
-\instruction{\textless{}Process Description (textual)\textgreater{}}
+The draft is based on the process description, IGOE diagram and PCDM in Chapter~1. It shows the process from the perspective of Wiener Lokalbahnen. The customer is represented as an external participant in a separate pool.
+
+The process starts when the online ticket shop receives a ticket request. The shop calculates the ticket price and provides an order summary. It then waits for the order confirmation and the required customer and payment details. The customer details are checked and the payment is handled. If the payment is successful, the system generates the digital ticket and delivers it together with the purchase and payment confirmations. If the payment fails, the customer is notified and the sale ends unsuccessfully.
+
+The model is based on assumptions about the online ticket shop. The activities of the payment service provider are not modeled separately. The draft covers successful purchases and failed payments; other exceptions, such as incomplete customer details or an abandoned order, are outside the current model scope.
 
 \begin{table}[H]
 \centering\small
 \caption{Updated content and interfaces of \ProcessName{}}
-\begin{tabularx}{\linewidth}{|Y|Y|}
+\begin{tabularx}{\linewidth}{|p{4cm}|Y|}
 \hline
-\rowcolor{tablegray} \textbf{Process Trigger} & \textbf{} \\ \hline
-First Process Step & \rule{0pt}{2.5ex} \\ \hline
-Last Process Step & \rule{0pt}{2.5ex} \\ \hline
-Preceding Process & \rule{0pt}{2.5ex} \\ \hline
-Following Process & \rule{0pt}{2.5ex} \\ \hline
+\rowcolor{tablegray} \textbf{Element} & \textbf{Description} \\ \hline
+Process Trigger & Ticket request received by the online ticket shop. \\ \hline
+First Process Step & Calculate ticket price. \\ \hline
+Last Process Step & Deliver digital ticket and confirmations (success); notify customer of payment failure (failure). \\ \hline
+Preceding Process & Provide Ticket Information \\ \hline
+Following Process & Record Sales Transactions (successful sale). \\ \hline
 \end{tabularx}
 \end{table}
 
-
-\begin{figure}[H]
-\centering
-\placeholder{Insert diagram here}
-\caption{As-Is draft process model of \ProcessName{}}
-\end{figure}
+\clearpage
+\begin{sidewaysfigure}
+    \centering
+    \includegraphics[width=\textheight,height=.85\textwidth,keepaspectratio]{images/as-is-draft.pdf}
+    \caption{As-Is draft process model of \ProcessName{}}
+    \label{fig:as-is-draft}
+\end{sidewaysfigure}
+\clearpage
 
 \subsection{Process Model Quality Assurance}
 
-\instruction{[Block 3 – Subtask 2]}
-
+\instruction{[Block 3 -- Subtask 2]}
 \instruction{Apply the methods on syntactic quality and verification, semantic quality and validation, and pragmatic quality and certification on your process.}
-
 \instruction{Describe your findings in detail, document them (e.g. in an issue register) and insert an as-is process model (draft) with marked findings.}
 
 A process model is subjected to three quality aspects: syntactic, semantic, and pragmatic quality. Verification is the activity of assuring syntactic quality, validation that of assuring semantic quality, and certification that of assuring pragmatic quality. In addition, modeling guidelines and conventions can be used to achieve high quality right from the start. (Dumas, et al., 2018, p. 183)
 
 \subsubsection{Syntactic Quality and Verification}
 
+The model was checked against basic BPMN rules. The process has one start event and two end events. All activities are connected by sequence flows within the pool of Wiener Lokalbahnen. Message flows connect Wiener Lokalbahnen with the customer and do not replace sequence flows. The exclusive gateway has two outgoing paths. Both paths lead to an end event, and all activities are reachable from the start event. No structural errors were found during these checks. This is a structural review, not a formal verification of all BPMN rules or an execution test. The message catch event assumes that the customer sends an order confirmation.
+
 \subsubsection{Semantic Quality and Validation}
 
+The draft was compared with the process description, IGOE diagram and PCDM. The six main activities of the PCDM are included. The model also shows the interaction with the customer and the outcome of an unsuccessful payment.
+
+Two differences were found. The outgoing message only refers to the digital ticket, although the IGOE diagram and process description also include the purchase and payment confirmations (Q1). The successful end event is named \textit{Ticket issued}, which does not clearly indicate that the ticket and confirmations have been delivered (Q2). These findings affect how accurately the model represents the documented process.
+
+The comparison is based on the project assumptions. The actual process and its exceptions have not been confirmed by Wiener Lokalbahnen.
+
+\clearpage
 \subsubsection{Pragmatic Quality and Certification}
+
+The model was reviewed for readability and understandable naming. The activities use short verb-object names. The main process follows a left-to-right direction, and the customer is clearly separated from the company. The payment gateway uses the labels \textit{Yes} and \textit{No}. These labels are valid, but they are only clear when read together with the gateway question. More specific labels make the two paths easier to understand (Q3). This review does not represent formal certification by the company.
 
 \begin{table}[H]
 \centering\small
 \caption{Process model quality issues of \ProcessName{}}
-\begin{tabularx}{\linewidth}{|Y|Y|Y|Y|}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.1cm}|>{\raggedright\arraybackslash}p{2.8cm}|Y|Y|}
 \hline
 \rowcolor{tablegray} \textbf{Quality Category} & \textbf{Affected Model Element} & \textbf{Issue} & \textbf{Proposed Changes} \\ \hline
-Syntactic & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-Semantic & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-Pragmatic & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-\rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-\rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
+Syntactic & Sequence and message flows & No structural errors found in the checks performed. & No change required. \\ \hline
+Semantic (Q1) & Outgoing message from Deliver digital ticket and confirmations & The message label does not include the purchase and payment confirmations. & Include both confirmations in the message label. \\ \hline
+Semantic (Q2) & Successful end event & Ticket issued does not clearly describe the final outcome. & Rename the event to Ticket and confirmations delivered. \\ \hline
+Pragmatic (Q3) & Payment gateway paths & Yes and No depend on the gateway question. & Use Successful and Failed as path labels. \\ \hline
 \end{tabularx}
 \end{table}
 
-
-\instruction{Insert as-is process model (draft) with marked findings.}
-
-\begin{figure}[H]
-\centering
-\placeholder{Insert diagram here}
-\caption{Findings of process model quality assurance of \ProcessName{}}
-\end{figure}
+\clearpage
+\begin{sidewaysfigure}
+    \centering
+    \includegraphics[width=\textheight,height=.85\textwidth,keepaspectratio]{images/as-is-findings.pdf}
+    \caption{Findings of process model quality assurance of \ProcessName{}}
+    \label{fig:as-is-findings}
+\end{sidewaysfigure}
+\clearpage
 
 \subsection{As-Is Process Model (final)}
 
-\instruction{[Block 3 – Subtask 3]}
-
+\instruction{[Block 3 -- Subtask 3]}
 \instruction{Insert final description and BPMN2.0 diagram after process model quality assurance, considering the findings and changes above.}
 
-\instruction{\textless{}Process Description (textual)\textgreater{}}
+The final model includes the changes from the quality assurance. The outgoing message now includes the digital ticket and both confirmations (Q1). The successful end event indicates that the ticket and confirmations have been delivered (Q2). The payment gateway paths are labeled \textit{Successful} and \textit{Failed} (Q3).
+
+The online ticket shop receives a ticket request, calculates the ticket price and provides an order summary. After receiving the order confirmation, customer details and payment details, it checks the customer details and handles the payment. If the payment is successful, the system generates the digital ticket and delivers it together with the purchase and payment confirmations. If the payment fails, the customer receives a notification and the sale ends unsuccessfully.
+
+The changes improve the description of the existing process. The activities, process boundaries and sequence of steps remain the same. The same assumptions and limitations as in the draft apply.
 
 \begin{table}[H]
 \centering\small
 \caption{Final content and interfaces of \ProcessName{}}
-\begin{tabularx}{\linewidth}{|Y|Y|}
+\begin{tabularx}{\linewidth}{|p{4cm}|Y|}
 \hline
-\rowcolor{tablegray} \textbf{Process Trigger} & \textbf{} \\ \hline
-First Process Step & \rule{0pt}{2.5ex} \\ \hline
-Last Process Step & \rule{0pt}{2.5ex} \\ \hline
-Preceding Process & \rule{0pt}{2.5ex} \\ \hline
-Following Process & \rule{0pt}{2.5ex} \\ \hline
+\rowcolor{tablegray} \textbf{Element} & \textbf{Description} \\ \hline
+Process Trigger & Ticket request received by the online ticket shop. \\ \hline
+First Process Step & Calculate ticket price. \\ \hline
+Last Process Step & Deliver digital ticket and confirmations (success); notify customer of payment failure (failure). \\ \hline
+Preceding Process & Provide Ticket Information \\ \hline
+Following Process & Record Sales Transactions (successful sale). \\ \hline
 \end{tabularx}
 \end{table}
 
-
-\begin{figure}[H]
-\centering
-\placeholder{Insert diagram here}
-\caption{As-Is final process model of \ProcessName{}}
-\end{figure}
+\clearpage
+\begin{sidewaysfigure}
+    \centering
+    \includegraphics[width=\textheight,height=.85\textwidth,keepaspectratio]{images/as-is-final.pdf}
+    \caption{As-Is final process model of \ProcessName{}}
+    \label{fig:as-is-final}
+\end{sidewaysfigure}
+\clearpage

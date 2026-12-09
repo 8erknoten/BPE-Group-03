@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_WLB" targetNamespace="https://example.org/wlb" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.33.1">
+  <bpmn:process id="Process_WLB" name="Sell Tickets Online" isExecutable="false">
+    <bpmn:startEvent id="Start" name="Ticket request received">
+      <bpmn:outgoing>F1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageStart"/>
+    </bpmn:startEvent>
+    <bpmn:task id="Price" name="Calculate ticket price">
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Summary" name="Provide order summary">
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:intermediateCatchEvent id="Confirm" name="Order confirmation received">
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageConfirmation"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:task id="Check" name="Check customer details"><bpmn:incoming>F4</bpmn:incoming><bpmn:outgoing>F11</bpmn:outgoing></bpmn:task><bpmn:task id="Pay" name="Handle payment">
+      <bpmn:incoming>F11</bpmn:incoming>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gate" name="Payment successful?">
+      <bpmn:incoming>F5</bpmn:incoming>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+      <bpmn:outgoing>F9</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Generate" name="Generate digital ticket">
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Fail" name="Notify customer of payment failure">
+      <bpmn:incoming>F9</bpmn:incoming>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="EndFail" name="Sale unsuccessful">
+      <bpmn:incoming>F10</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Deliver" name="Deliver digital ticket and confirmations">
+      <bpmn:incoming>F7</bpmn:incoming>
+      <bpmn:outgoing>F8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End" name="Ticket and confirmations delivered">
+      <bpmn:incoming>F8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F1" sourceRef="Start" targetRef="Price"/>
+    <bpmn:sequenceFlow id="F2" sourceRef="Price" targetRef="Summary"/>
+    <bpmn:sequenceFlow id="F3" sourceRef="Summary" targetRef="Confirm"/>
+    <bpmn:sequenceFlow id="F4" sourceRef="Confirm" targetRef="Check"/>
+    <bpmn:sequenceFlow id="F5" sourceRef="Pay" targetRef="Gate"/>
+    <bpmn:sequenceFlow id="F6" name="Successful" sourceRef="Gate" targetRef="Generate"/>
+    <bpmn:sequenceFlow id="F9" name="Failed" sourceRef="Gate" targetRef="Fail"/>
+    <bpmn:sequenceFlow id="F7" sourceRef="Generate" targetRef="Deliver"/>
+    <bpmn:sequenceFlow id="F10" sourceRef="Fail" targetRef="EndFail"/>
+    <bpmn:sequenceFlow id="F8" sourceRef="Deliver" targetRef="End"/>
+  <bpmn:sequenceFlow id="F11" sourceRef="Check" targetRef="Pay"/></bpmn:process>
+  <bpmn:collaboration id="Collaboration">
+    <bpmn:participant id="Customer" name="Customer"/>
+    <bpmn:participant id="WLB" name="Wiener Lokalbahnen" processRef="Process_WLB"/>
+    <bpmn:messageFlow id="M0" name="Ticket request" sourceRef="Customer" targetRef="Start"/>
+    <bpmn:messageFlow id="M2" name="Order summary" sourceRef="Summary" targetRef="Customer"/>
+    <bpmn:messageFlow id="M3" name="Order confirmation, customer and payment details" sourceRef="Customer" targetRef="Confirm"/>
+    <bpmn:messageFlow id="M4" name="Digital ticket and purchase/payment confirmations" sourceRef="Deliver" targetRef="Customer"/>
+    <bpmn:messageFlow id="M5" name="Payment failure notification" sourceRef="Fail" targetRef="Customer"/>
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="DI_Customer" bpmnElement="Customer" isHorizontal="true"><dc:Bounds x="100" y="30" width="1660" height="85"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="DI_WLB" bpmnElement="WLB" isHorizontal="true"><dc:Bounds x="100" y="230" width="1660" height="390"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="DI_Start" bpmnElement="Start"><dc:Bounds x="165" y="482" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="130" y="526" width="106" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape><bpmndi:BPMNShape id="DI_Price" bpmnElement="Price"><dc:Bounds x="250" y="460" width="120" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="DI_Summary" bpmnElement="Summary"><dc:Bounds x="420" y="460" width="120" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="DI_Confirm" bpmnElement="Confirm"><dc:Bounds x="610" y="482" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="570" y="526" width="116" height="32"/></bpmndi:BPMNLabel></bpmndi:BPMNShape><bpmndi:BPMNShape id="DI_Check" bpmnElement="Check"><dc:Bounds x="700" y="460" width="120" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="DI_Pay" bpmnElement="Pay"><dc:Bounds x="870" y="460" width="120" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="DI_Gate" bpmnElement="Gate" isMarkerVisible="true"><dc:Bounds x="1040" y="475" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="1010" y="535" width="110" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape><bpmndi:BPMNShape id="DI_Generate" bpmnElement="Generate"><dc:Bounds x="1150" y="460" width="120" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="DI_Deliver" bpmnElement="Deliver"><dc:Bounds x="1330" y="460" width="145" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="DI_End" bpmnElement="End"><dc:Bounds x="1580" y="482" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1515" y="526" width="166" height="35"/></bpmndi:BPMNLabel></bpmndi:BPMNShape><bpmndi:BPMNShape id="DI_Fail" bpmnElement="Fail"><dc:Bounds x="1150" y="285" width="120" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="DI_EndFail" bpmnElement="EndFail"><dc:Bounds x="1335" y="307" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1295" y="350" width="116" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape><bpmndi:BPMNEdge id="DI_F1" bpmnElement="F1"><di:waypoint x="201" y="500.0"/><di:waypoint x="250" y="500.0"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_F2" bpmnElement="F2"><di:waypoint x="370" y="500.0"/><di:waypoint x="420" y="500.0"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_F3" bpmnElement="F3"><di:waypoint x="540" y="500.0"/><di:waypoint x="610" y="500.0"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_F4" bpmnElement="F4"><di:waypoint x="646" y="500.0"/><di:waypoint x="700" y="500.0"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_F11" bpmnElement="F11"><di:waypoint x="820" y="500.0"/><di:waypoint x="870" y="500.0"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_F5" bpmnElement="F5"><di:waypoint x="990" y="500.0"/><di:waypoint x="1040" y="500.0"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_F6" bpmnElement="F6"><di:waypoint x="1090" y="500.0"/><di:waypoint x="1150" y="500.0"/><bpmndi:BPMNLabel><dc:Bounds x="1090" y="472" width="65" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_F7" bpmnElement="F7"><di:waypoint x="1270" y="500.0"/><di:waypoint x="1330" y="500.0"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_F8" bpmnElement="F8"><di:waypoint x="1475" y="500.0"/><di:waypoint x="1580" y="500.0"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_F10" bpmnElement="F10"><di:waypoint x="1270" y="325.0"/><di:waypoint x="1335" y="325.0"/></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_F9" bpmnElement="F9"><di:waypoint x="1065" y="475"/><di:waypoint x="1065" y="325"/><di:waypoint x="1150" y="325"/><bpmndi:BPMNLabel><dc:Bounds x="1075" y="375" width="65" height="16"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_M0" bpmnElement="M0"><di:waypoint x="183.0" y="115"/><di:waypoint x="183.0" y="482"/><bpmndi:BPMNLabel><dc:Bounds x="195" y="145" width="110" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_M2" bpmnElement="M2"><di:waypoint x="480.0" y="460"/><di:waypoint x="480.0" y="115"/><bpmndi:BPMNLabel><dc:Bounds x="490" y="145" width="105" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_M3" bpmnElement="M3"><di:waypoint x="628.0" y="115"/><di:waypoint x="628.0" y="482"/><bpmndi:BPMNLabel><dc:Bounds x="640" y="142" width="180" height="65"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_M4" bpmnElement="M4"><di:waypoint x="1402.5" y="460"/><di:waypoint x="1402.5" y="115"/><bpmndi:BPMNLabel><dc:Bounds x="1415" y="140" width="175" height="65"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="DI_M5" bpmnElement="M5"><di:waypoint x="1210.0" y="285"/><di:waypoint x="1210.0" y="115"/><bpmndi:BPMNLabel><dc:Bounds x="1085" y="145" width="115" height="45"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge></bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
