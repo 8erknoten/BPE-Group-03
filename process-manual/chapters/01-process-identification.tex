@@ -10,11 +10,9 @@ The outcome of process identification is a new or updated process architecture, 
 
 This process architecture serves as a framework for defining the priorities and the scope of process modeling and redesign projects. (Dumas, et al., 2018, p. 22)
 
-
 \subsection{Process Overview}
 
 The process overview is used to collect the most important facts about a specific process, especially the position of the process in the process landscape (including interfaces) and how the process is related to the business objectives.
-
 
 \subsubsection{\ProcessName{}}
 
@@ -43,7 +41,6 @@ The process architecture is based on project assumptions.
 
 \instruction{If necessary, fill in further ‘Figures’.}
 
-
 \subsubsection{Process Description}
 
 \instruction{[Block 2 – Subtask 2]}
@@ -52,7 +49,13 @@ The process architecture is based on project assumptions.
 
 \instruction{\textless{}Process Description (textual)\textgreater{}}
 
-\ProcessName{} describes the digital sale of public transport tickets from the perspective of Wiener Lokalbahnen. The process starts when the online ticket shop receives a concrete ticket request containing the selected connection and ticket type. The shop calculates the fare, provides an order summary, receives the customer's order confirmation and required customer and payment details, checks the customer details and handles the payment using the payment service provider. Following successful payment, the ticketing system generates the digital ticket and transaction data and delivers the ticket and purchase and payment confirmations. If payment fails, the customer is notified and the sale ends unsuccessfully. The customer is an external participant, not an internal process performer. The detailed sequence is a project assumption.
+\ProcessName{} describes the digital sale of public transport tickets from the perspective of Wiener Lokalbahnen. The process starts when the online ticket shop receives an initial ticket request containing the selected connection and ticket type. The shop calculates the ticket price, adds the ticket to the shopping cart and provides an overview. The customer can add another ticket, proceed to checkout or cancel the order. The shop provides an order summary including the total price.
+
+After receiving the order confirmation and the required customer and payment details, the shop checks the customer details. If the details are invalid, the customer is asked to correct them. Payment is handled through the external payment service provider. If payment fails, the customer is notified and can request another payment attempt or cancel the purchase.
+
+Following successful payment, the ticketing system generates an individual digital ticket for each ticket in the order and the corresponding transaction data. All ordered digital tickets are delivered together with the purchase and payment confirmations. The customer and the payment service provider are external participants.
+
+The detailed sequence is based on project assumptions. The model assumes that the customer and the payment service provider eventually respond. Abandonment without a response, technical failures after successful payment and subsequent refund handling are outside the modeled scope.
 
 \begin{table}[H]
     \centering
@@ -61,33 +64,17 @@ The process architecture is based on project assumptions.
     \setlength{\tabcolsep}{6pt}
     \caption{Content and interfaces of \ProcessName{}}
     \label{tab:process-description}
-
-    \begin{tabularx}{\linewidth}{
-        |>{\raggedright\arraybackslash}p{4cm}
-        |>{\raggedright\arraybackslash}X|}
+    \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{4cm}|>{\raggedright\arraybackslash}X|}
         \hline
         \rowcolor{tablegray}
-        \textbf{Element} &
-        \textbf{Description} \\ \hline
-
-        Process Trigger &
-        Ticket request received by the online ticket shop. \\ \hline
-
-        First Process Step &
-        Calculate ticket price. \\ \hline
-
-        Last Process Step &
-        Deliver digital ticket and confirmations (success); notify customer of payment failure (failure). \\ \hline
-
-        Preceding Process &
-        Provide Ticket Information \\ \hline
-
-        Following Process &
-        Record Sales Transactions (successful sale) \\ \hline
-
+        \textbf{Element} & \textbf{Description} \\ \hline
+        Process Trigger & Initial ticket request received by the online ticket shop. \\ \hline
+        First Process Step & Calculate ticket price. \\ \hline
+        Last Process Step & Deliver digital tickets and confirmations (success); receive a cancellation action or a response declining a payment retry (unsuccessful outcome). \\ \hline
+        Preceding Process & Provide Ticket Information \\ \hline
+        Following Process & Record Sales Transactions (successful sale). \\ \hline
     \end{tabularx}
 \end{table}
-
 
 \subsubsection{Quantity Structure}
 
@@ -95,29 +82,26 @@ The process architecture is based on project assumptions.
 
 \instruction{Overview of quantitative metrics of the process.}
 
-The estimated process frequency is based on the 15.3 million 
-passenger journeys recorded by the Badner Bahn in 2025 
-\cite{wlb2026passengers}. 
+The estimated process frequency is based on the 15.3 million passenger journeys recorded by the Badner Bahn in 2025 \cite{wlb2026passengers}.
 
-As no actual figures on online ticket sales are available 
-to the project team, the following assumptions were made:
+As no actual figures on online ticket sales are available to the project team, the following assumptions were made:
 
 \begin{itemize}
-    \item 20\% of passenger journeys require a new ticket purchase.
-    \item 25\% of these purchases are made through WLB's 
-          online sales channels.
-    \item Each purchase covers an average of 1.5 journeys.
+    \item 20\% of passenger journeys require a new ticket.
+    \item 25\% of these tickets are purchased through WLB's online sales channels.
+    \item Each ticket covers an average of 1.5 journeys.
 \end{itemize}
 
-Based on these assumptions, the estimated number of successful annual 
-online ticket sales is calculated as follows:
+Based on these assumptions, the estimated annual number of digital tickets sold is calculated as follows:
 
 \[
     \frac{15{,}300{,}000 \times 0.20 \times 0.25}{1.5}
     = 510{,}000
 \]
 
-The average cycle time for a successful sale is provisionally estimated at four minutes, from receipt of the ticket request to delivery of the ticket and confirmations. The original estimate has not been measured against these revised boundaries. Failed or abandoned attempts are not included in the annual sales estimate; the total number of process instances is unknown.
+As a single order may contain multiple tickets, the estimated number of tickets sold does not necessarily correspond to the number of successful orders. The average number of tickets per order and the total number of process instances have not yet been estimated.
+
+The average cycle time of a successful order is provisionally estimated at four minutes, from receipt of the initial ticket request to delivery of all ordered tickets and confirmations. Failed, cancelled and abandoned purchase attempts are not included in the annual ticket sales estimate.
 
 \begin{table}[H]
     \centering
@@ -126,24 +110,16 @@ The average cycle time for a successful sale is provisionally estimated at four 
     \setlength{\tabcolsep}{6pt}
     \caption{Quantitative metrics of \ProcessName{}}
     \label{tab:quantity-structure}
-
-    \begin{tabularx}{\linewidth}{
-        |>{\raggedright\arraybackslash}X
-        |>{\raggedright\arraybackslash}X|}
+    \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
         \hline
         \rowcolor{tablegray}
-        \textbf{Quantitative metric} &
-        \textbf{Estimated value} \\ \hline
-
-        Successful sales per time unit &
-        Approx. 510,000 per year \\ \hline
-
-        Average cycle time of the process &
-        Approx. 4 minutes \\ \hline
-
+        \textbf{Quantitative metric} & \textbf{Estimated value} \\ \hline
+        Digital tickets sold per time unit & Approx. 510,000 per year \\ \hline
+        Successful orders per time unit & Not yet estimated \\ \hline
+        Average number of tickets per order & Not yet estimated \\ \hline
+        Average cycle time of a successful order & Approx. 4 minutes \\ \hline
     \end{tabularx}
 \end{table}
-
 
 \subsubsection{Goals of the Process}
 
@@ -164,53 +140,22 @@ Based on the business objectives of the company the goals of the process are def
     \setlength{\tabcolsep}{5pt}
     \caption{Goals of \ProcessName{}}
     \label{tab:process-goals}
-
-    \begin{tabularx}{\linewidth}{
-        |>{\centering\arraybackslash}p{0.55cm}
-        |>{\raggedright\arraybackslash}p{2.6cm}
-        |>{\raggedright\arraybackslash}X
-        |>{\raggedright\arraybackslash}p{2cm}|}
+    \begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{0.55cm}|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2cm}|}
         \hline
         \rowcolor{tablegray}
-        \textbf{\#} &
-        \textbf{Kind of Goal} &
-        \textbf{Goal} &
-        \textbf{Reference} \\ \hline
-
+        \textbf{\#} & \textbf{Kind of Goal} & \textbf{Goal} & \textbf{Reference} \\ \hline
         1 & Flexibility &
-        At least 95\% of customers can pay with their preferred
-        payment method after PayPal, Apple Pay and Google Pay
-        are added by 2027. &
-        Process \\ \hline
-
+        At least 95\% of customers can pay with their preferred payment method after PayPal, Apple Pay and Google Pay are added by 2027. & Process \\ \hline
         2 & Quality &
-        At least 99\% of digital tickets are issued correctly
-        (valid QR code, correct fare and zone), sent together
-        with the purchase and payment confirmation, and accepted
-        at inspection. &
-        Output \\ \hline
-
+        At least 99\% of digital tickets are issued correctly (valid QR code, correct fare and zone), sent together with the purchase and payment confirmation, and accepted at inspection. & Output \\ \hline
         3 & Quality &
-        100\% of online sales follow the tariff and pricing rules,
-        the terms and conditions, GDPR and the payment and
-        security standards. &
-        Process \\ \hline
-
+        100\% of online sales follow the tariff and pricing rules, the terms and conditions, GDPR and the payment and security standards. & Process \\ \hline
         4 & Dependability &
-        The online ticket purchasing system, payment service
-        provider, IT infrastructure and databases are available
-        at least 99.5\% of the time. &
-        Process \\ \hline
-
+        The online ticket purchasing system, payment service provider, IT infrastructure and databases are available at least 99.5\% of the time. & Process \\ \hline
         5 & Speed &
-        Reduce the average cycle time of a ticket purchase to
-        under 3 minutes, from receipt of the ticket request to
-        delivery of the digital ticket and confirmations. &
-        Process \\ \hline
-
+        Reduce the average cycle time of a successful order to under 3 minutes, from receipt of the initial ticket request to delivery of all ordered digital tickets and confirmations. & Process \\ \hline
     \end{tabularx}
 \end{table}
-
 
 \subsection{IGOE Diagram}
 
@@ -218,12 +163,7 @@ Based on the business objectives of the company the goals of the process are def
 
 \instruction{Insert short description and IGOE diagram (Inputs, Guides, Outputs, Enablers).}
 
-The IGOE diagram provides an overview of the inputs, 
-guides, outputs, and enablers of the selected process.
-It shows which information is needed for an online 
-ticket purchase, which rules must be followed, 
-which results are produced, and which resources 
-are required to execute the process.
+The IGOE diagram provides an overview of the inputs, guides, outputs and enablers of the selected process. It considers orders containing one or multiple tickets as well as successful and unsuccessful process outcomes. It shows which information is needed for an online ticket purchase, which rules must be followed, which results are produced, and which resources are required to execute the process.
 
 \instruction{IGOE diagram (see .pptx template) must be provided here (best way: copy from .pptx and paste as a graphic).}
 
@@ -233,7 +173,6 @@ are required to execute the process.
     \caption{IGOE diagram of \ProcessName{}}
     \label{fig:igoe}
 \end{figure}
-
 
 \subsection{PCDM (Picture Card Design Method)}
 
@@ -245,13 +184,9 @@ are required to execute the process.
 
 \instruction{PCDM diagram must be provided here (best way: copy from .pptx and paste as a graphic).}
 
-The Picture Card Design Method provides a first overview
-of the selected process. The process is divided into six
-main activities. For each activity, the relevant inputs,
-outputs, responsibilities, and tools are identified.
+The Picture Card Design Method provides an overview of the selected process. The process is divided into seven main activities. For each activity, the relevant inputs, outputs, responsibilities and tools are identified.
 
-The diagram focuses on a successful ticket purchase
-without exceptions or alternative process flows. Responsibilities are assigned to internal functional roles (assumed for the project); the customer supplies inputs and receives outputs as an external participant. The payment service provider is an external enabler, not an internal responsible role.
+The diagram focuses on a successful order containing one or multiple tickets. Alternative process flows and repeated activities are documented in the BPMN process model. Responsibilities are assigned to internal functional roles (assumed for the project); the customer supplies inputs and receives outputs as an external participant. The payment service provider is an external enabler, not an internal responsible role.
 
 \begin{figure}[H]
     \centering

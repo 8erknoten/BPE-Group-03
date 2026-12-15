@@ -11,11 +11,13 @@ Process discovery (also called as-is process modeling): the current state of eac
 \instruction{[Block 3 -- Subtask 1]}
 \instruction{Update draft version of process description (textual) and BPMN2.0 process model.}
 
-The draft is based on the process description, IGOE diagram and PCDM in Chapter~1. It shows the process from the perspective of Wiener Lokalbahnen. The customer is represented as an external participant in a separate pool.
+\ProcessName{} describes the digital sale of public transport tickets from the perspective of Wiener Lokalbahnen. The process starts when the online ticket shop receives an initial ticket request containing the selected connection and ticket type. The shop calculates the ticket price, adds the ticket to the shopping cart and provides an overview. The customer can add another ticket, proceed to checkout or cancel the order. The shop provides an order summary including the total price.
 
-The process starts when the online ticket shop receives a ticket request. The shop calculates the ticket price and provides an order summary. It then waits for the order confirmation and the required customer and payment details. The customer details are checked and the payment is handled. If the payment is successful, the system generates the digital ticket and delivers it together with the purchase and payment confirmations. If the payment fails, the customer is notified and the sale ends unsuccessfully.
+After receiving the order confirmation and the required customer and payment details, the shop checks the customer details. If the details are invalid, the customer is asked to correct them. Payment is handled through the external payment service provider. If payment fails, the customer is notified and can request another payment attempt or cancel the purchase.
 
-The model is based on assumptions about the online ticket shop. The activities of the payment service provider are not modeled separately. The draft covers successful purchases and failed payments; other exceptions, such as incomplete customer details or an abandoned order, are outside the current model scope.
+Following successful payment, the ticketing system generates an individual digital ticket for each ticket in the order and the corresponding transaction data. All ordered digital tickets are delivered together with the purchase and payment confirmations. The customer and the payment service provider are external participants.
+
+The detailed sequence is based on project assumptions. The model assumes that the customer and the payment service provider eventually respond. Abandonment without a response, technical failures after successful payment and subsequent refund handling are outside the modeled scope.
 
 \begin{table}[H]
 \centering\small
@@ -23,9 +25,9 @@ The model is based on assumptions about the online ticket shop. The activities o
 \begin{tabularx}{\linewidth}{|p{4cm}|Y|}
 \hline
 \rowcolor{tablegray} \textbf{Element} & \textbf{Description} \\ \hline
-Process Trigger & Ticket request received by the online ticket shop. \\ \hline
+Process Trigger & Initial ticket request received by the online ticket shop. \\ \hline
 First Process Step & Calculate ticket price. \\ \hline
-Last Process Step & Deliver digital ticket and confirmations (success); notify customer of payment failure (failure). \\ \hline
+Last Process Step & Deliver digital tickets and confirmations (success); receive a cancellation action or a response declining a payment retry (unsuccessful outcome). \\ \hline
 Preceding Process & Provide Ticket Information \\ \hline
 Following Process & Record Sales Transactions (successful sale). \\ \hline
 \end{tabularx}
@@ -50,20 +52,17 @@ A process model is subjected to three quality aspects: syntactic, semantic, and 
 
 \subsubsection{Syntactic Quality and Verification}
 
-The model was checked against basic BPMN rules. The process has one start event and two end events. All activities are connected by sequence flows within the pool of Wiener Lokalbahnen. Message flows connect Wiener Lokalbahnen with the customer and do not replace sequence flows. The exclusive gateway has two outgoing paths. Both paths lead to an end event, and all activities are reachable from the start event. No structural errors were found during these checks. This is a structural review, not a formal verification of all BPMN rules or an execution test. The message catch event assumes that the customer sends an order confirmation.
+The draft contains one message start event, four intermediate message catch events, ten tasks, four exclusive gateways and three end events. Sequence flows remain within the pool of Wiener Lokalbahnen. Message flows connect the company with the customer and the payment service provider. All flow nodes are reachable from the start event and each has a path to an end event. The three loops represent additional ticket selections, corrections of customer details and payment retries. These structural checks were performed on the BPMN XML; they do not establish formal soundness or guarantee termination if an external participant does not respond or repeatedly requests another iteration.
 
 \subsubsection{Semantic Quality and Validation}
 
-The draft was compared with the process description, IGOE diagram and PCDM. The six main activities of the PCDM are included. The model also shows the interaction with the customer and the outcome of an unsuccessful payment.
-
-Two differences were found. The outgoing message only refers to the digital ticket, although the IGOE diagram and process description also include the purchase and payment confirmations (Q1). The successful end event is named \textit{Ticket issued}, which does not clearly indicate that the ticket and confirmations have been delivered (Q2). These findings affect how accurately the model represents the documented process.
+The draft was compared with the assumed process description. Two inconsistencies were identified. The task Generate digital ticket has no multi-instance marker, although one digital ticket must be generated for each ticket in the order (Q1). In addition, the outgoing message of the delivery task is labeled Digital ticket and therefore does not reflect multiple tickets or the purchase and payment confirmations (Q2). These findings affect how accurately the model represents the documented process.
 
 The comparison is based on the project assumptions. The actual process and its exceptions have not been confirmed by Wiener Lokalbahnen.
 
-\clearpage
 \subsubsection{Pragmatic Quality and Certification}
 
-The model was reviewed for readability and understandable naming. The activities use short verb-object names. The main process follows a left-to-right direction, and the customer is clearly separated from the company. The payment gateway uses the labels \textit{Yes} and \textit{No}. These labels are valid, but they are only clear when read together with the gateway question. More specific labels make the two paths easier to understand (Q3). This review does not represent formal certification by the company.
+The outgoing paths of the payment gateway use the labels Yes and No. More specific labels make the outcome of each path easier to understand (Q3). The layout and the readability of the message flows must be reviewed in the modeling tool before submission. This review does not represent formal certification by the company.
 
 \begin{table}[H]
 \centering\small
@@ -71,10 +70,10 @@ The model was reviewed for readability and understandable naming. The activities
 \begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.1cm}|>{\raggedright\arraybackslash}p{2.8cm}|Y|Y|}
 \hline
 \rowcolor{tablegray} \textbf{Quality Category} & \textbf{Affected Model Element} & \textbf{Issue} & \textbf{Proposed Changes} \\ \hline
-Syntactic & Sequence and message flows & No structural errors found in the checks performed. & No change required. \\ \hline
-Semantic (Q1) & Outgoing message from Deliver digital ticket and confirmations & The message label does not include the purchase and payment confirmations. & Include both confirmations in the message label. \\ \hline
-Semantic (Q2) & Successful end event & Ticket issued does not clearly describe the final outcome. & Rename the event to Ticket and confirmations delivered. \\ \hline
-Pragmatic (Q3) & Payment gateway paths & Yes and No depend on the gateway question. & Use Successful and Failed as path labels. \\ \hline
+Syntactic & Flow structure & No unreachable nodes or nodes without a path to an end event found in the structural check. & Review the imported model in demo.bpmn.io before submission. \\ \hline
+Semantic (Q1) & Generate digital ticket & The draft does not explicitly represent one execution per ordered ticket. & Add a sequential multi-instance marker with one instance per ordered ticket. \\ \hline
+Semantic (Q2) & Outgoing delivery message & The message label omits multiple tickets and the confirmations. & Rename the message to Tickets and purchase/payment confirmations. \\ \hline
+Pragmatic (Q3) & Payment gateway paths & Yes and No are only clear in combination with the gateway question. & Use Successful and Failed as path labels. \\ \hline
 \end{tabularx}
 \end{table}
 
@@ -92,11 +91,11 @@ Pragmatic (Q3) & Payment gateway paths & Yes and No depend on the gateway questi
 \instruction{[Block 3 -- Subtask 3]}
 \instruction{Insert final description and BPMN2.0 diagram after process model quality assurance, considering the findings and changes above.}
 
-The final model includes the changes from the quality assurance. The outgoing message now includes the digital ticket and both confirmations (Q1). The successful end event indicates that the ticket and confirmations have been delivered (Q2). The payment gateway paths are labeled \textit{Successful} and \textit{Failed} (Q3).
+The final model includes the changes identified during the draft review. Generate digital ticket is modeled as a sequential multi-instance activity, which is executed once for each ticket in the order (Q1). The outgoing delivery message includes all digital tickets and the purchase and payment confirmations (Q2). The payment gateway paths are labeled \textit{Successful} and \textit{Failed} (Q3).
 
-The online ticket shop receives a ticket request, calculates the ticket price and provides an order summary. After receiving the order confirmation, customer details and payment details, it checks the customer details and handles the payment. If the payment is successful, the system generates the digital ticket and delivers it together with the purchase and payment confirmations. If the payment fails, the customer receives a notification and the sale ends unsuccessfully.
+The online ticket shop receives an initial ticket request, calculates the ticket price, adds the ticket to the shopping cart and provides an overview. The customer can add further tickets, proceed to checkout or cancel the order. The shop provides an order summary including the total price. After receiving the order confirmation and the required details, the customer details are checked and corrected if necessary. Payment is handled through the external payment service provider. Failed payments can be retried or the order can end unsuccessfully.
 
-The changes improve the description of the existing process. The activities, process boundaries and sequence of steps remain the same. The same assumptions and limitations as in the draft apply.
+Following successful payment, the system generates an individual digital ticket for each ordered ticket and delivers all tickets together with the purchase and payment confirmations. The same assumptions and process boundaries as in the draft apply.
 
 \begin{table}[H]
 \centering\small
@@ -104,9 +103,9 @@ The changes improve the description of the existing process. The activities, pro
 \begin{tabularx}{\linewidth}{|p{4cm}|Y|}
 \hline
 \rowcolor{tablegray} \textbf{Element} & \textbf{Description} \\ \hline
-Process Trigger & Ticket request received by the online ticket shop. \\ \hline
+Process Trigger & Initial ticket request received by the online ticket shop. \\ \hline
 First Process Step & Calculate ticket price. \\ \hline
-Last Process Step & Deliver digital ticket and confirmations (success); notify customer of payment failure (failure). \\ \hline
+Last Process Step & Deliver digital tickets and confirmations (success); receive a cancellation action or a response declining a payment retry (unsuccessful outcome). \\ \hline
 Preceding Process & Provide Ticket Information \\ \hline
 Following Process & Record Sales Transactions (successful sale). \\ \hline
 \end{tabularx}
