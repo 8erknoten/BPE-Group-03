@@ -18,19 +18,96 @@ There are a range of principles and techniques that tell us which practices typi
 
 \instruction{Provide your Value-added Analysis (exercises A) here.}
 
+The Value-Added Analysis examines the activities of
+the As-Is process and classifies them according to
+their contribution to customer and business value.
+
+The following classifications are used:
+
+\begin{itemize}
+    \item VA (Value-Adding): Activities that directly
+          contribute to customer value.
+    \item BVA (Business Value-Adding): Activities that
+          do not directly contribute to customer value
+          but are necessary for the business.
+    \item NVA (Non-Value-Adding): Activities that do
+          not contribute to customer or business value
+          and represent potential waste.
+\end{itemize}
+
 \begin{table}[H]
-\centering\small
-\caption{VA Analysis of \ProcessName{}}
-\begin{tabularx}{\linewidth}{|Y|Y|Y|}
-\hline
-\rowcolor{tablegray} \textbf{Task / Step} & \textbf{Performer} & \textbf{Classification} \\ \hline
-\rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-\rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-\rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-\rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-\rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-\end{tabularx}
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \setlength{\tabcolsep}{5pt}
+    \caption{VA Analysis of \ProcessName{}}
+    \label{tab:va-analysis}
+
+    \begin{tabularx}{\linewidth}{
+        |Y|Y|>{\centering\arraybackslash}p{2.3cm}|}
+        \hline
+        \rowcolor{tablegray}
+        \textbf{Task / Step} &
+        \textbf{Performer} &
+        \textbf{Classification} \\ \hline
+
+        Calculate ticket price &
+        Online Ticketing System &
+        BVA \\ \hline
+
+        Add ticket to shopping cart &
+        Online Ticketing System &
+        VA \\ \hline
+
+        Provide shopping cart overview &
+        Online Ticketing System &
+        VA \\ \hline
+
+        Provide order summary &
+        Online Ticketing System &
+        VA \\ \hline
+
+        Check customer details &
+        Online Ticketing System &
+        BVA \\ \hline
+
+        Request corrected details &
+        Online Ticketing System &
+        NVA \\ \hline
+
+        Handle payment &
+        Online Ticketing System /
+        Payment Service Provider &
+        BVA \\ \hline
+
+        Notify customer of payment failure &
+        Online Ticketing System &
+        NVA \\ \hline
+
+        Generate digital ticket &
+        Online Ticketing System &
+        VA \\ \hline
+
+        Deliver digital tickets and confirmations &
+        Online Ticketing System &
+        VA \\ \hline
+
+    \end{tabularx}
 \end{table}
+
+Five of the ten activities are classified as
+value-adding, three as business value-adding and
+two as non-value-adding.
+
+The non-value-adding activities are related to
+incorrect customer details and failed payment
+attempts. Both represent potential areas for
+process improvement.
+
+The classification is based on the assumed As-Is
+process and does not consider the duration or
+frequency of individual activities.
+
 
 
 \subsubsection{Waste Analysis}
@@ -68,19 +145,81 @@ There are a range of principles and techniques that tell us which practices typi
 
 \instruction{document it in a ‘Stakeholder Register’.}
 
+
+The stakeholder analysis identifies the relevant
+stakeholders of \ProcessName{} based on the five
+stakeholder categories described by Dumas et al.
+(2018, p. 225).
+
+The stakeholder register describes their roles,
+responsibilities and main concerns regarding the
+process. The identified stakeholders and their
+responsibilities are based on project assumptions.
+
+
 \begin{table}[H]
-\centering\small
-\caption{Stakeholder register of \ProcessName{}}
-\begin{tabularx}{\linewidth}{|Y|Y|Y|}
-\hline
-\rowcolor{tablegray} \textbf{Stakeholder Category} & \textbf{Stakeholder} & \textbf{Stakeholder Description} \\ \hline
-\rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-\rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-\rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-\rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-\rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-\end{tabularx}
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \setlength{\tabcolsep}{5pt}
+    \caption{Stakeholder register of \ProcessName{}}
+    \label{tab:stakeholder-register}
+
+    \begin{tabularx}{\linewidth}{
+        |>{\raggedright\arraybackslash}p{3.8cm}
+        |>{\raggedright\arraybackslash}p{2.8cm}
+        |Y|}
+        \hline
+        \rowcolor{tablegray}
+        \textbf{Stakeholder Category} &
+        \textbf{Stakeholder} &
+        \textbf{Stakeholder Description} \\ \hline
+
+        The customer(s) of the process &
+        Ticket buyer &
+        Ticket buyers are the customers who purchase
+        tickets in order to travel. They are concerned
+        with fair prices, a simple booking process
+        and reliable ticket delivery.
+        \\ \hline
+
+        The process participants &
+        Online Ticketing System Operator &
+        They are responsible for the operation of
+        the online ticketing system. They are concerned
+        with system availability and reliable process
+        execution.
+        \\ \hline
+
+        The external parties (e.g., suppliers,
+        sub-contractors) involved in the process &
+        Payment service provider &
+        They handle the payment process, and their
+        main concerns are transaction security
+        and payment failures.
+        \\ \hline
+
+        The process owner and the operational managers
+        who supervise the process participants &
+        Online Ticket Sales Manager &
+        They are the responsible for the online
+        ticket sale process and their main concerns
+        are process improvement, operating costs
+        and customer satisfaction.
+        \\ \hline
+
+        The sponsor of the process improvement effort
+        and other executive managers who have a stake
+        in the performance of the process &
+        Managing Director &
+        They are the head of the company, and their
+        main concerns are business performance,
+        customer satisfaction and company reputation.
+        \\ \hline
+
+    \end{tabularx}
 \end{table}
+
 
 
 \subsubsection{Issue Documentation}
