@@ -120,18 +120,69 @@ frequency of individual activities.
 
 \instruction{document the phases ‘move’, ‘hold’, and ‘overdo’ in detail.}
 
+The waste types by Dumas et al. come from
+manufacturing. The \ProcessName{} process of
+Wiener Lokalbahnen is completely digital. So some
+types are less easy to apply, especially Motion.
+The analysis uses three groups: Move, Hold and
+Overdo. The findings are based on assumptions.
+They have not been measured.
+
 \begin{table}[H]
-\centering\small
-\caption{Waste Analysis of \ProcessName{}}
-\begin{tabularx}{\linewidth}{|Y|Y|Y|Y|}
-\hline
-\rowcolor{tablegray} \textbf{Phase} & \textbf{Source of Waste} & \textbf{Description} & \textbf{Example} \\ \hline
-\rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-\rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-\rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-\rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-\rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} & \rule{0pt}{2.5ex} \\ \hline
-\end{tabularx}
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \setlength{\tabcolsep}{5pt}
+    \caption{Waste Analysis of \ProcessName{}}
+    \label{tab:waste-analysis}
+
+    \begin{tabularx}{\linewidth}{
+        |p{1.4cm}
+        |>{\raggedright\arraybackslash}p{2.7cm}
+        |>{\raggedright\arraybackslash}X
+        |>{\raggedright\arraybackslash}X|}
+        \hline
+        \rowcolor{tablegray}
+        \textbf{Phase} &
+        \textbf{Source of Waste} &
+        \textbf{Description} &
+        \textbf{Example} \\ \hline
+
+        Move &
+        Transportation &
+        Information is sent between the participants of the process. It is needed, but it can cause delays. &
+        The shop sends a payment request to the payment service provider and receives a response. \\ \hline
+
+        Move &
+        Motion &
+        No relevant motion waste was found. &
+        The activities of Wiener Lokalbahnen are done by the online system, so there are no physical movements. \\ \hline
+
+        Hold &
+        Inventory &
+        Inventory is harder to see in an online process, because no physical items pile up. Here it means unfinished orders. &
+        Shopping carts and unpaid orders remain open in the online shop. \\ \hline
+
+        Hold &
+        Waiting &
+        The process cannot continue until a response arrives. &
+        The shop waits for the response of the payment service provider and for actions of the customer, such as the order confirmation or corrected details. \\ \hline
+
+        Overdo &
+        Defects &
+        Errors lead to extra steps and activities are done again. &
+        Invalid customer details lead to a correction request. A failed payment leads to a notification and possibly a new payment attempt. \\ \hline
+
+        Overdo &
+        Over-processing &
+        A summary before ordering is normal in online shops, but showing it as a separate step repeats information. &
+        The shopping cart overview and the order summary show almost the same information. \\ \hline
+
+        Overdo &
+        Over-production &
+        Work is done for orders that never lead to a sale. &
+        The shop calculates prices and builds shopping carts for orders that are later cancelled or not paid. \\ \hline
+    \end{tabularx}
 \end{table}
 
 
